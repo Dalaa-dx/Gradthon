@@ -1,0 +1,3 @@
+/* Shared page shell: centers each fixed-width screen in the browser window. */
+html { background: #ECE7DC; }
+#app > * { margin-left: auto; margin-right: auto; }

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحطة 7 · الحافلات</title>
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-400.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-700.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-900.otf) format("opentype");font-weight:900;font-display:swap}
+h1,h2,h3,.kf,button,input[type=submit]{font-family:"KFUPM","IBM Plex Sans Arabic",sans-serif !important}
+
+body{margin:0;background:#FFFFFF}
+a{color:#115F66;text-decoration:none}a:hover{color:#0C474D}
+button{font-family:inherit;cursor:pointer}
+
+.pg>:not(.mx):not([style*="position:absolute"]){position:relative;z-index:1}
+.mx{position:absolute;pointer-events:none;z-index:0}
+</style>
+<link rel="stylesheet" href="../css/screen.css">
+<script src="../js/dc-lite.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<template id="view">
+<div class="pg" dir="rtl" style="position:relative;overflow:hidden;width:390px;height:920px;box-sizing:border-box;background:#FFFFFF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#115F66;display:flex;flex-direction:column">
+  
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px 6px">
+    <a class="kf" href="Station06.html" aria-label="المحطة السابقة: المواقف" style="width:44px;height:44px;border-radius:12px;background:#F5EFE2;display:flex;align-items:center;justify-content:center;color:#115F66"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a>
+    <button aria-label="كل المحطات" style="width:44px;height:44px;border-radius:12px;border:0;background:#F5EFE2;display:flex;align-items:center;justify-content:center;color:#115F66"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></button>
+  </header>
+  <main style="padding:6px 20px 18px;display:flex;flex-direction:column;gap:9px;flex:1;min-height:0">
+    <div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px">
+        <span style="font-weight:600;background:#F5EFE2;padding:3px 10px;border-radius:999px">البروفة والوصول</span>
+        <span style="font-weight:600;color:#FFFFFF;background:#115F66;padding:3px 10px;border-radius:999px">15 أبريل 2027</span>
+        <sc-if value="{{ isSim }}" hint-placeholder-val="{{ false }}"><span style="font-weight:600;color:#7A4B00;background:#FFF4DC;padding:3px 10px;border-radius:999px">وقت تجريبي {{ simLabel }}</span></sc-if>
+      </div>
+      <h1 style="margin:6px 0 0;font-size:28px;line-height:1.3;font-weight:700">الحافلات</h1>
+      <p style="margin:0;font-size:15px;color:#555E5F">أين أركب الحافلة؟</p>
+    </div>
+
+    <p style="margin:0;font-size:13px;line-height:1.7;color:#555E5F">تنقل الحافلات الخريجين والضيوف من المواقف ومحطة 303 إلى الاستاد يوم الحفل.</p>
+
+    <div role="group" aria-label="اختر الفئة" style="display:flex;gap:4px;background:#F5EFE2;border-radius:12px;padding:4px">
+      <button onClick="{{ pickMale }}" aria-pressed="{{ isMale }}" style="{{ maleStyle }}">الطلاب</button>
+      <button onClick="{{ pickFemale }}" aria-pressed="{{ isFemale }}" style="{{ femaleStyle }}">الطالبات</button>
+    </div>
+
+    <div style="border-radius:14px;border:1px solid #E6DCC6;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="width:44px;height:44px;border-radius:12px;background:#F5EFE2;color:#115F66;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"></rect><path d="M4 11h16M8 21v-3M16 21v-3M8 14.5h.01M16 14.5h.01"></path></svg></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;color:#555E5F">نقطة الركوب · {{ groupLabel }}</div>
+        <div class="kf" style="font-size:17px;font-weight:700">{{ pickup }}</div>
+      </div>
+      <a href="{{ mapsUrl }}" target="_blank" rel="noopener" style="height:40px;padding:0 12px;border-radius:10px;background:#115F66;color:#FFFFFF;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"></path></svg>الاتجاهات</a>
+    </div>
+    <div role="img" aria-label="{{ routeLabel }}" style="display:flex;align-items:center;gap:6px;padding-top:10px;border-top:1px solid #E6DCC6">
+      <sc-for list="{{ route }}" as="r" hint-placeholder-count="2">
+        <span aria-hidden="true" style="{{ r.dot }}"></span>
+        <span aria-hidden="true" style="font-size:12px;font-weight:600;white-space:nowrap">{{ r.name }}</span>
+        <sc-if value="{{ r.more }}" hint-placeholder-val="{{ true }}">
+          <span aria-hidden="true" style="flex:1;display:flex;align-items:center;gap:4px;min-width:24px">
+            <span style="flex:1;border-top:2px dashed #115F66;opacity:.45"></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#115F66" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M15 18l-6-6 6-6"></path></svg>
+          </span>
+        </sc-if>
+      </sc-for>
+    </div>
+    </div>
+
+    <div style="{{ cardStyle }}" aria-live="polite">
+      <sc-if value="{{ isBefore }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
+          <div><div class="kf" style="font-size:18px;font-weight:700">أول حافلة {{ firstLabel }}</div><div style="font-size:12px;opacity:.85">{{ beforeSub }}</div><div style="font-size:15px;font-weight:600;color:#6EECD7;margin-top:6px">الحافلة التالية بعد {{ untilFirst }}</div></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isAtStop }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:40px;height:40px;border-radius:12px;background:#009767;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"></rect><path d="M4 11h16M8 21v-3M16 21v-3"></path></svg></div>
+          <div><div class="kf" style="font-size:18px;font-weight:700">الحافلة في المحطة الآن</div><div style="font-size:12px;opacity:.85">تغادر الساعة {{ atStopDep }} تقريباً</div></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isCounting }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="kf" style="font-size:18px;font-weight:700">الحافلة القادمة خلال ~{{ mins }} دقائق</div>
+          <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden"><div style="{{ barStyle }}"></div></div>
+          <div style="font-size:11px;opacity:.85">تقديري · كل {{ interval }} دقيقة تقريباً</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isEnded }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:40px;height:40px;border-radius:12px;background:#FFFFFF;color:#555E5F;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 8l8 8M16 8l-8 8"></path></svg></div>
+          <div class="kf" style="font-size:18px;font-weight:700">انتهت رحلات الحافلات</div>
+        </div>
+      </sc-if>
+      <div style="{{ lastRowStyle }}">آخر حافلة: <b>{{ lastLabel }}</b></div>
+    </div>
+
+    <sc-if value="{{ warn }}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="background:#FFF4DC;border:1.5px solid #6EECD7;color:#7A4B00;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 3l10 18H2z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+        <span>آخر حافلة تغادر خلال ~{{ warnMins }} دقيقة، لا تتأخر.</span>
+      </div>
+    </sc-if>
+
+    <div style="background:#F5EFE2;border-radius:12px;padding:8px 14px;display:flex;flex-direction:column;gap:2px">
+      <div style="display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.6"><span style="width:20px;height:20px;border-radius:50%;background:#115F66;color:#FFFFFF;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px">1</span><span>اركب الحافلة من أقرب محطة لموقفك أو سكنك.</span></div>
+      <div style="display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.6"><span style="width:20px;height:20px;border-radius:50%;background:#FFFFFF;border:1.5px solid #115F66;box-sizing:border-box;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px">2</span><span>احرص على الوصول قبل 5:00 مساءً.</span></div>
+    </div>
+
+    <div style="flex:1"></div>
+    
+    <div style="display:flex;align-items:center;gap:8px;border:1.5px solid #115F66;border-radius:12px;padding:8px 12px;font-size:13px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      <span>آخر موعد للتجمع: <b>15 أبريل 2027 · 5:00 م</b></span>
+    </div>
+    <a class="kf" href="Station08.html" style="height:54px;border-radius:12px;background:#115F66;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">المحطة التالية: الطريق إلى البوابة <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+  </main>
+</div>
+</template>
+
+<script>
+// Station data (buses). schedule values are PLACEHOLDERS until the transport plan gives real ones.
+var BUSES = {
+  next_deadline: { label: 'آخر موعد للتجمع', at: '2027-04-15T17:00' },
+  male:   { pickup: 'محطة 303',             query: 'KFUPM Station 303',               route: ['محطة 303', 'الاستاد'],             schedule: { first: '12:00', interval_min: 15, trip_min: 20, dwell_min: 3 } },
+  female: { pickup: 'مواقف مدارس الجامعة', query: 'KFUPM University Schools parking', route: ['مواقف مدارس الجامعة', 'الاستاد'], schedule: { first: '12:00', interval_min: 15, trip_min: 20, dwell_min: 3 } }
+};
+var RIYADH_OFFSET_MIN = 180; // Asia/Riyadh is UTC+3 all year (no DST)
+
+function toMin(hhmm) { var p = String(hhmm).split(':'); return (+p[0]) * 60 + (+p[1]); }
+function clock(min) { var h = Math.floor(min / 60), m = Math.round(min % 60); var h12 = ((h + 11) % 12) + 1; return h12 + ':' + (m < 10 ? '0' : '') + m; }
+function clockAmPm(min) { return clock(min) + (Math.floor(min / 60) < 12 ? ' ص' : ' م'); }
+// Arabic number agreement after "بعد"
+function arMinutes(n) { return n === 1 ? 'دقيقة' : n === 2 ? 'دقيقتين' : n <= 10 ? n + ' دقائق' : n + ' دقيقة'; }
+function arHours(n) { return n === 1 ? 'ساعة' : n === 2 ? 'ساعتين' : n <= 10 ? n + ' ساعات' : n + ' ساعة'; }
+function arDays(n) { return n === 1 ? 'يوم' : n === 2 ? 'يومين' : n <= 10 ? n + ' أيام' : n + ' يوماً'; }
+// Countdown text: minutes under an hour, hours + minutes under a day, days beyond that.
+function arUntil(total) {
+  var m = Math.max(1, Math.ceil(total));
+  if (m < 60) return arMinutes(m);
+  if (m < 1440) { var h = Math.floor(m / 60), r = m % 60; return arHours(h) + (r ? ' و' + arMinutes(r) : ''); }
+  return arDays(Math.ceil(m / 1440));
+}
+function dayNum(ymd) { var p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { male: ((p && p.gender) || 'طالب') === 'طالب' };
+  }
+  componentDidMount() { this.timer = setInterval(() => this.forceUpdate(), 20000); }
+  componentWillUnmount() { clearInterval(this.timer); }
+
+  // Current Asia/Riyadh date (YYYY-MM-DD) and minutes since midnight.
+  riyadhNow(day) {
+    var sim = String(this.props.simTime || '').trim();
+    if (/^\d{1,2}:\d{2}$/.test(sim)) return { day: day, t: toMin(sim), sim: true };
+    var d = new Date(Date.now() + RIYADH_OFFSET_MIN * 60000);
+    return { day: d.toISOString().slice(0, 10), t: d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60, sim: false };
+  }
+
+  renderVals() {
+    var male = this.state.male;
+    var g = male ? BUSES.male : BUSES.female;
+    var s = g.schedule;
+    var day = BUSES.next_deadline.at.slice(0, 10);
+    var deadline = toMin(BUSES.next_deadline.at.slice(11));
+    var first = toMin(s.first), iv = s.interval_min, trip = s.trip_min, dwell = s.dwell_min;
+
+    // Departures: first + k*interval, kept while departure + trip <= deadline.
+    var deps = [];
+    for (var d = first; d + trip <= deadline; d += iv) deps.push(d);
+    var last = deps.length ? deps[deps.length - 1] : first;
+
+    var now = this.riyadhNow(day);
+    var t = now.t;
+    var state, mins = 0, progress = 0, atDep = 0;
+    if (now.day < day) state = 'before';
+    else if (now.day > day) state = 'ended';
+    else if (t < first - dwell) state = 'before';
+    else if (t > last) state = 'ended';
+    else {
+      var dwelling = deps.filter(function (x) { return t >= x - dwell && t <= x; })[0];
+      if (dwelling !== undefined) { state = 'atStop'; atDep = dwelling; }
+      else {
+        var next = deps.filter(function (x) { return x - dwell > t; })[0];
+        var arrive = next - dwell, prev = next - iv;
+        state = 'counting';
+        mins = Math.max(1, Math.ceil(arrive - t));
+        progress = Math.min(1, Math.max(0, (t - prev) / (arrive - prev)));
+      }
+    }
+    var sameDay = now.day === day;
+    var warn = sameDay && t >= last - 15 && t <= last;
+    var untilFirst = (dayNum(day) - dayNum(now.day)) * 1440 + first - t;
+
+    var tab = 'flex:1;height:44px;border-radius:9px;border:0;font-size:14px;font-weight:700;font-family:inherit;';
+    var ended = state === 'ended';
+    return {
+      isMale: male, isFemale: !male,
+      maleStyle: tab + (male ? 'background:#115F66;color:#FFFFFF' : 'background:transparent;color:#115F66'),
+      femaleStyle: tab + (!male ? 'background:#115F66;color:#FFFFFF' : 'background:transparent;color:#115F66'),
+      groupLabel: male ? 'الطلاب' : 'الطالبات',
+      pickup: g.pickup,
+      route: g.route.map(function (name, i) {
+        var lastStop = i === g.route.length - 1;
+        return { name: name, more: !lastStop,
+          dot: 'width:10px;height:10px;border-radius:50%;box-sizing:border-box;flex:none;' + (lastStop ? 'background:#009767' : 'background:#FFFFFF;border:2.5px solid #115F66') };
+      }),
+      routeLabel: 'مسار الحافلة: ' + g.route.join(' ثم '),
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(g.query),
+      isSim: now.sim, simLabel: now.sim ? clockAmPm(t) : '',
+
+      isBefore: state === 'before', isAtStop: state === 'atStop', isCounting: state === 'counting', isEnded: ended,
+      firstLabel: clockAmPm(first),
+      untilFirst: arMinutes(Math.max(1, Math.ceil(untilFirst))),
+      beforeSub: sameDay ? 'اليوم · من ' + g.pickup : 'يوم الحفل · 15 أبريل 2027',
+      atStopDep: clockAmPm(atDep),
+      mins: mins, interval: iv,
+      barStyle: 'height:100%;border-radius:3px;background:#FFFFFF;width:' + Math.round(progress * 100) + '%',
+      cardStyle: 'border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;' + (ended ? 'background:#F5EFE2;color:#555E5F' : 'background:#115F66;color:#FFFFFF'),
+      lastRowStyle: 'font-size:13px;padding-top:8px;border-top:1px solid ' + (ended ? '#E6DCC6' : 'rgba(255,255,255,.2)'),
+      lastLabel: clockAmPm(last),
+      warn: warn, warnMins: Math.max(1, Math.ceil(last - t)),
+
+      pickMale: () => this.setState({ male: true }),
+      pickFemale: () => this.setState({ male: false })
+    };
+  }
+}
+
+DC.mount(Component, {"gender": "طالب", "simTime": ""});
+</script>
+</body>
+</html>

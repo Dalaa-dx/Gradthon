@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرئيسية · سطح المكتب</title>
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-400.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-700.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-900.otf) format("opentype");font-weight:900;font-display:swap}
+h1,h2,h3,.kf,button,input[type=submit]{font-family:"KFUPM","IBM Plex Sans Arabic",sans-serif !important}
+
+body{margin:0;background:#FFFFFF}
+a{color:#115F66;text-decoration:none}a:hover{color:#0C474D}
+button{font-family:inherit;cursor:pointer}
+
+.pg>:not(.mx):not([style*="position:absolute"]){position:relative;z-index:1}
+.mx{position:absolute;pointer-events:none;z-index:0}
+
+.dk-nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:10px;color:#D5EEF0;font-size:14px;font-weight:500;text-decoration:none}
+.dk-nav a:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
+.dk-nav a.on{background:#F5EFE2;color:#115F66;font-weight:700}
+.dk-nav .n{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:rgba(255,255,255,.12);color:#FFFFFF}
+.dk-nav a.on .n{background:#115F66;color:#FFFFFF}
+.dk-ph{font-size:11px;font-weight:700;letter-spacing:.2px;color:#8FC9CD;margin:14px 10px 6px}
+.dk-modal>div[role=dialog]{border-radius:16px !important;width:min(520px,92%) !important;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+div[role=dialog]{zoom:1.25}
+</style>
+<link rel="stylesheet" href="../css/screen.css">
+<script src="../js/dc-lite.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<template id="view">
+<div class="pg" dir="rtl" style="position:relative;min-height:100vh;box-sizing:border-box;background:#FBF9F4;font-family:'IBM Plex Sans Arabic',sans-serif;color:#115F66;display:flex;flex-wrap:wrap;align-items:stretch">
+
+<div style="flex:999 1 640px;min-width:0;position:relative;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 40px;border-bottom:1px solid #EFE6D3;background:#FFFFFF;zoom:1.35"><a href="D_Home.html" aria-label="الرئيسية" style="width:44px;height:44px;border-radius:12px;background:#115F66;color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"></path></svg></a><div style="flex:1;min-width:200px;display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap"><span style="font-weight:700">الرئيسية</span></div><a href="D_Announcements.html" aria-label="الإعلانات" style="position:relative;width:44px;height:44px;border-radius:12px;background:#F5EFE2;color:#115F66;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"></path></svg><span style="position:absolute;top:10px;left:11px;width:8px;height:8px;border-radius:50%;background:#009767"></span></a></div>
+<div style="flex:1;width:100%;max-width:none;zoom:1.5;margin:0;box-sizing:border-box;padding:24px 28px 40px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:260px"><div style="font-size:14px;color:#555E5F">أهلاً بك من جديد</div><h1 style="margin:2px 0 0;font-size:40px;line-height:1.3;font-weight:700">لوحة رحلتك</h1></div><div style="flex:0 1 360px;min-width:260px"><div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:14px;font-weight:700">التاريخ:</span>
+      <div style="flex:1;display:flex;align-items:center;background:#F5EFE2;border-radius:14px;padding:3px">
+        <button onClick="{{ prev }}" aria-label="اليوم السابق" style="width:40px;height:40px;border:0;border-radius:11px;background:transparent;color:#115F66;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+        <div style="flex:1;text-align:center;font-size:14px;font-weight:600">{{ dateLabel }}</div>
+        <button onClick="{{ next }}" aria-label="اليوم التالي" style="width:40px;height:40px;border:0;border-radius:11px;background:transparent;color:#115F66;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+      </div>
+    </div></div></div>
+<header style="display:flex;align-items:center;gap:12px">
+      <div style="flex:1;display:flex;gap:16px">
+        <div><div style="font-size:12px;color:#555E5F">اسم الطالب</div><div class="kf" style="font-size:15px;font-weight:700">[اسم الخريج]</div></div>
+        <div><div style="font-size:12px;color:#555E5F">الكلية</div><div class="kf" style="font-size:15px;font-weight:700">[الكلية]</div></div>
+        <a href="D_Profile.html" aria-label="تعديل بياناتي" title="تعديل بياناتي" style="align-self:center;width:36px;height:36px;border-radius:10px;background:#F5EFE2;color:#115F66;display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"></path></svg></a>
+      </div>
+      <button aria-label="الإشعارات" style="position:relative;width:44px;height:44px;border-radius:50%;border:0;background:#F5EFE2;color:#115F66;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"></path></svg><span style="position:absolute;top:9px;left:10px;width:9px;height:9px;border-radius:50%;background:#115F66;border:2px solid #F5EFE2"></span></button>
+    </header>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<section style="flex:2 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px"><div style="position:relative;overflow:hidden;background:#115F66;color:#FFFFFF;border-radius:14px;padding:18px 14px 16px">
+      <div aria-hidden="true" style="position:absolute;bottom:0;left:16px;display:flex;align-items:flex-end;gap:4px;pointer-events:none;opacity:.9"><span style="width:5px;height:22px;background:#009767"></span><span style="width:5px;height:40px;background:#009767"></span><span style="width:5px;height:16px;background:#009767"></span><span style="width:5px;height:52px;background:#009767"></span><span style="width:5px;height:30px;background:#009767"></span><span style="width:5px;height:12px;background:#009767"></span><span style="width:5px;height:44px;background:#009767"></span></div>
+      <svg width="350" height="170" viewBox="0 0 350 170" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+        <rect x="18" y="14" width="8" height="14" rx="2" fill="#FFFFFF" opacity=".55" transform="rotate(25 22 21)"></rect>
+        <rect x="70" y="6" width="6" height="11" rx="2" fill="#D3E5E6" opacity=".7" transform="rotate(-30 73 11)"></rect>
+        <circle cx="120" cy="16" r="3.5" fill="#FFFFFF" opacity=".6"></circle>
+        <rect x="40" y="44" width="6" height="10" rx="2" fill="#FFFFFF" opacity=".35" transform="rotate(-15 43 49)"></rect>
+        <circle cx="96" cy="40" r="2.5" fill="#D3E5E6" opacity=".6"></circle>
+        <path d="M150 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFFFFF" opacity=".7"></path>
+        <path d="M20 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFFFFF" opacity=".5"></path>
+        <path d="M300 150 q8 -10 16 0 t16 0" stroke="#D3E5E6" stroke-width="2.5" fill="none" opacity=".5" stroke-linecap="round"></path>
+        <circle cx="332" cy="128" r="3" fill="#FFFFFF" opacity=".45"></circle>
+      </svg>
+      <div style="position:relative;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div>
+          <div style="font-size:12px;opacity:.8">العدّ التنازلي للحظتك</div>
+          <div class="kf" style="font-size:20px;font-weight:700">ستصبح خريجًا بعد</div>
+        </div>
+        <div style="width:52px;height:52px;border-radius:10px;background:#FFFFFF;color:#115F66;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"></path></svg></div>
+      </div>
+      <div dir="ltr" style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center">
+        <div style="background:rgba(255,255,255,.12);border-radius:14px;padding:8px 0"><div class="kf" style="font-size:26px;font-weight:700;line-height:1.2">{{ cd.d }}</div><div style="font-size:11px;opacity:.8">يوم</div></div>
+        <div style="background:rgba(255,255,255,.12);border-radius:14px;padding:8px 0"><div class="kf" style="font-size:26px;font-weight:700;line-height:1.2">{{ cd.h }}</div><div style="font-size:11px;opacity:.8">ساعة</div></div>
+        <div style="background:rgba(255,255,255,.12);border-radius:14px;padding:8px 0"><div class="kf" style="font-size:26px;font-weight:700;line-height:1.2">{{ cd.m }}</div><div style="font-size:11px;opacity:.8">دقيقة</div></div>
+        <div style="background:#FFFFFF;color:#115F66;border-radius:14px;padding:8px 0"><div class="kf" style="font-size:26px;font-weight:700;line-height:1.2">{{ cd.s }}</div><div style="font-size:11px;opacity:.8">ثانية</div></div>
+      </div>
+    </div>
+<section aria-label="تقويم الرحلة" style="border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:0 0 0 1px #E3DCCB">
+      <div style="position:relative;overflow:hidden;background:#0F5C60;color:#FFFFFF;padding:12px 14px 12px;display:flex;align-items:center;justify-content:space-between">
+        <div dir="ltr" aria-hidden="true" style="position:absolute;left:8px;bottom:0;display:flex;gap:3px;align-items:flex-end"><span style="width:4px;height:26px;background:#13976A"></span><span style="width:4px;height:40px;background:#13976A"></span><span style="width:4px;height:18px;background:#13976A"></span><span style="width:4px;height:46px;background:#13976A"></span><span style="width:4px;height:30px;background:#13976A"></span><span style="width:4px;height:12px;background:#13976A"></span></div>
+        <div style="position:relative;display:flex;align-items:baseline;gap:8px"><span class="kf" style="font-size:28px;font-weight:900;color:#E2AE45;line-height:1">2027</span><span class="kf" style="font-size:16px;font-weight:700">تقويم الرحلة</span></div>
+        <span dir="ltr" style="position:relative;margin-left:44px;font-size:11px;font-weight:600;opacity:.9">Mar 21 – Apr 17</span>
+      </div>
+      <div dir="ltr" style="display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));gap:2px;padding:4px;background:#FFFFFF">
+        <div style="background:#0F5C60;color:#FFFFFF;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;height:24px;letter-spacing:.3px">WEEKS</div>
+        <sc-for list="{{ heads }}" as="h" hint-placeholder-count="7">
+          <div style="background:#EADFC6;color:#5E4B37;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;height:24px">{{ h }}</div>
+        </sc-for>
+        <sc-for list="{{ cells }}" as="c" hint-placeholder-count="32">
+          <sc-if value="{{ c.isWeek }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ c.style }}">
+              <span style="font-size:7.5px;font-weight:600;line-height:1.15;color:#4A5456">{{ c.range }}</span>
+              <span class="kf" style="font-size:21px;font-weight:900;line-height:1;color:#0F5C60">{{ c.wnum }}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ c.isDay }}" hint-placeholder-val="{{ true }}">
+            <div aria-label="{{ c.aria }}" style="{{ c.style }}">
+              <span style="{{ c.numStyle }}">{{ c.n }}</span>
+              <span style="{{ c.monStyle }}">{{ c.mon }}</span>
+              <span dir="rtl" style="{{ c.labelStyle }}">{{ c.label }}</span>
+              <span style="position:absolute;right:2px;bottom:3px;display:flex;gap:1px">
+                <sc-for list="{{ c.ics }}" as="m" hint-placeholder-count="0">
+                  <span style="{{ m.style }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{ m.ink }}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ m.icon }}"></path></svg></span>
+                </sc-for>
+              </span>
+            </div>
+          </sc-if>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:8px 12px 12px;font-size:10.5px;color:#333B3C;border-top:1px solid #EFE8D8">
+        <sc-for list="{{ legend }}" as="l" hint-placeholder-count="5">
+          <span style="display:flex;align-items:center;gap:6px;font-weight:600"><span style="{{ l.sw }}"></span>{{ l.name }}</span>
+        </sc-for>
+      </div>
+    </section></section>
+<aside style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px"><div style="display:flex;align-items:center;gap:12px">
+      <div style="flex:1">
+        <div style="font-size:13px;color:#555E5F">المرحلة الحالية:</div>
+        <div class="kf" style="font-size:28px;font-weight:700;line-height:1.3">{{ phaseName }}</div>
+      </div>
+      <div style="display:flex;gap:4px" aria-hidden="true"><span style="{{ bar1 }}"></span><span style="{{ bar2 }}"></span><span style="{{ bar3 }}"></span></div>
+    </div>
+<div>
+      <div style="font-size:14px;font-weight:700;margin-bottom:6px">الخطوة القادمة:</div>
+      <a href="D_Station03.html" style="display:flex;align-items:center;gap:12px;min-height:48px">
+        <div style="display:flex;flex-direction:column;align-items:center;width:20px;align-self:stretch"><span style="width:18px;height:18px;border-radius:50%;background:#115F66;box-shadow:0 0 0 4px #D3E5E6;margin-top:15px;flex:none"></span><span style="width:2px;flex:1;background:#D3E5E6"></span></div>
+        <span class="kf" style="flex:1;font-size:18px;font-weight:700;text-decoration:underline;text-underline-offset:6px">استلام الزي</span>
+        <span style="height:36px;padding:0 12px;border-radius:10px;background:#115F66;color:#FFFFFF;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600">افتح<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></span>
+      </a>
+      <a href="D_Station04.html" style="display:flex;align-items:center;gap:12px;min-height:44px">
+        <div style="display:flex;flex-direction:column;align-items:center;width:20px;align-self:stretch"><span style="width:2px;height:15px;background:#D3E5E6"></span><span style="width:12px;height:12px;border-radius:50%;border:2px solid #115F66;background:#FFFFFF;flex:none"></span><span style="width:2px;flex:1;background:#D3E5E6"></span></div>
+        <span style="flex:1;font-size:15px;font-weight:600">الدعوات</span>
+      </a>
+      <a href="D_Station05.html" style="display:flex;align-items:center;gap:12px;min-height:44px">
+        <div style="display:flex;flex-direction:column;align-items:center;width:20px;align-self:stretch"><span style="width:2px;height:15px;background:#D3E5E6"></span><span style="width:12px;height:12px;border-radius:50%;border:2px solid #ADACAD;background:#FFFFFF;flex:none"></span></div>
+        <span style="flex:1;font-size:15px;color:#555E5F">البروفة</span>
+      </a>
+    </div>
+</aside>
+</div>
+</div>
+</div>
+</div>
+</template>
+
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { off: 0, now: Date.now() }; }
+  componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const wds = ['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+    const wdFull = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    const DAY = 86400000;
+    const D = (m, d) => new Date(2027, m, d);
+    const PH = {
+      1: { c: '#6EECD7', tint: '#DDF8F2', n: 'قبل الحفل' },
+      2: { c: '#B9BEE3', tint: '#ECEEFA', n: 'البروفة والوصول' },
+      3: { c: '#009767', tint: '#DDF1E9', n: 'داخل الاستاد وبعده' }
+    };
+    const phaseNames = ['قبل الحفل', 'البروفة والوصول', 'داخل الاستاد وبعده'];
+    const cur = Math.max(1, phaseNames.indexOf(this.props.phase ?? 'قبل الحفل') + 1);
+    const ST = [
+      { n: 'حالة التخرج', p: 1, s: D(2, 21), e: D(3, 1), h: 'D_Main.html' },
+      { n: 'موعد الزي', p: 1, s: D(2, 28), e: D(3, 8), h: 'D_Station02.html' },
+      { n: 'استلام الزي', p: 1, s: D(3, 4), e: D(3, 8), h: 'D_Station03.html' },
+      { n: 'الدعوات', p: 1, s: D(3, 1), e: D(3, 15), h: 'D_Station04.html' },
+      { n: 'البروفة', p: 2, s: D(3, 11), e: D(3, 14), h: 'D_Station05.html' },
+      { n: 'المواقف', p: 2, s: D(3, 14), e: D(3, 15), h: 'D_Station06.html' },
+      { n: 'الحافلات', p: 2, s: D(3, 15), e: D(3, 15), h: 'D_Station07.html' },
+      { n: 'الطريق إلى البوابة', p: 2, s: D(3, 15), e: D(3, 15), h: 'D_Station08.html' },
+      { n: 'الجلوس', p: 3, s: D(3, 14), e: D(3, 15), h: 'D_Station09.html' },
+      { n: 'بعد الحفل', p: 3, s: D(3, 15), e: D(3, 15), h: 'D_Station11.html' }
+    ];
+    const start = D(2, 21), end = D(3, 17);
+    const maxOff = Math.round((end - start) / DAY);
+    const off = Math.min(maxOff, Math.max(0, this.state.off));
+    const sel = new Date(start.getTime() + off * DAY);
+    const same = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    const IC = {
+      'حالة التخرج': 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6',
+      'موعد الزي': 'M12 3a9 9 0 110 18 9 9 0 010-18zM12 7v5l3 2',
+      'استلام الزي': 'M10 5a2 2 0 114 0c0 1.2-2 1.6-2 3L3 16h18l-9-8',
+      'الدعوات': 'M3 6h18v12H3zM3 7l9 6 9-6',
+      'البروفة': 'M5 21V4M5 4h12l-2.5 4L17 12H5',
+      'المواقف': 'M4 3h16v18H4zM9 17V7h4a3 3 0 010 6H9',
+      'الحافلات': 'M5 3h14v14H5zM5 10h14M5 14h14M8 17v3M16 17v3',
+      'الطريق إلى البوابة': 'M4 21V10a8 8 0 0116 0v11M9 21v-7h6v7',
+      'الجلوس': 'M7 3v18M7 12h11v9M7 7h9',
+      'الشهادة': 'M4 4h16v11H4zM8 8h8M8 11h5M14 15l1 6 2-2 2 2 1-6',
+      'بعد الحفل': 'M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z'
+    };
+    const CAT = {
+      open: { c: '#E2AE45', ink: '#3A2A08', n: 'فتح محطة' },
+      due: { c: '#E9772B', ink: '#FFFFFF', n: 'آخر موعد' },
+      reh: { c: '#78B7CE', ink: '#0C3A3F', n: 'البروفة والوصول' },
+      day: { c: '#13976A', ink: '#FFFFFF', n: 'يوم الحفل' },
+      win: { c: '#E2AE45', ink: '#3A2A08', n: 'فترة استلام الزي' }
+    };
+    const EV = [
+      { d: D(2, 21), t: 'open', ic: IC['حالة التخرج'], l: 'حالة التخرج', full: 'فتح محطة حالة التخرج' },
+      { d: D(2, 28), t: 'open', ic: IC['موعد الزي'], l: 'موعد الزي', full: 'فتح محطة موعد الزي' },
+      { d: D(3, 1), t: 'due', ic: 'M5 12l5 5L20 7', l: 'تأكيد الحضور', full: 'آخر موعد لتأكيد الحضور' },
+      { d: D(3, 1), t: 'open', ic: IC['الدعوات'], l: 'الدعوات', full: 'فتح محطة الدعوات' },
+      { d: D(3, 4), t: 'open', ic: IC['استلام الزي'], l: 'استلام الزي', full: 'بداية استلام الزي' },
+      { d: D(3, 8), t: 'due', ic: IC['استلام الزي'], l: 'آخر يوم للزي', full: 'آخر يوم لاستلام الزي' },
+      { d: D(3, 11), t: 'reh', ic: IC['البروفة'], l: 'البروفة', full: 'فتح محطة البروفة' },
+      { d: D(3, 14), t: 'reh', ic: IC['البروفة'], l: 'البروفة 8:30م', full: 'البروفة 8:30 مساءً، وفتح محطتي المواقف والجلوس' },
+      { d: D(3, 14), t: 'reh', ic: IC['المواقف'], l: '', full: '' },
+      { d: D(3, 15), t: 'day', ic: IC['حالة التخرج'], l: 'يوم الحفل', full: 'يوم الحفل: الحافلات 12:00م، التجمع 5:00م، الحفل 8:00م' }
+    ];
+    const winS = D(3, 4), winE = D(3, 8);
+    const heads = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const calEnd = D(3, 17);
+    const cells = [];
+    for (let w = 0; w < 4; w++) {
+      const ws = new Date(start.getTime() + w * 7 * DAY);
+      const we = new Date(ws.getTime() + 6 * DAY);
+      cells.push({ isWeek: true, isDay: false, wnum: '0' + (w + 1), range: MON[ws.getMonth()] + ' ' + ws.getDate() + ' – ' + (we.getMonth() !== ws.getMonth() ? MON[we.getMonth()] + ' ' : '') + we.getDate(),
+        style: 'height:64px;background:#E6E7E5;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:4px 2px 5px;box-sizing:border-box;text-align:center' });
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(ws.getTime() + i * DAY);
+        const out = d > calEnd;
+        const ev = out ? [] : EV.filter((x) => same(x.d, d));
+        const weekend = i > 4;
+        const inWin = d >= winS && d <= winE;
+        const grad = same(d, D(3, 15));
+        const lead = ev[0];
+        const k = lead ? CAT[lead.t] : null;
+        const today = same(d, sel);
+        const firstOfMonth = d.getDate() === 1;
+        let border = 'box-shadow:inset 0 0 0 1px #E3DCCB;';
+        if (inWin && !lead) border = 'box-shadow:inset 0 0 0 1.5px #E2AE45;';
+        if (today) border = 'box-shadow:inset 0 0 0 2px #0F5C60;';
+        cells.push({
+          isWeek: false, isDay: true, n: d.getDate(), label: lead ? lead.l : '',
+          mon: firstOfMonth ? MON[d.getMonth()].toUpperCase() : '',
+          monStyle: firstOfMonth ? 'position:absolute;left:2px;bottom:3px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:7.5px;font-weight:700;letter-spacing:.5px;color:' + (grad ? '#BFF5EA' : '#8A9395') : 'display:none',
+          ics: ev.filter((x) => x.ic).slice(0, 2).map((x, _k, arr) => ({ icon: x.ic, ink: grad ? '#13976A' : CAT[x.t].ink, style: (arr.length > 1 ? 'width:19px;height:19px;' : 'width:22px;height:22px;') + 'border-radius:50%;box-shadow:0 1px 2px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;background:' + (grad ? '#FFFFFF' : CAT[x.t].c) })),
+          labelStyle: 'line-height:1.15;text-align:right;overflow:hidden;max-height:20px;font-size:7.5px;font-weight:700;padding-left:' + (firstOfMonth ? '9px' : '0') + ';color:' + (grad ? '#FFFFFF' : '#1E2A2C'),
+          aria: wdFull[i] + ' ' + d.getDate() + ' ' + months[d.getMonth()] + (ev.length ? '، ' + ev.map((x) => x.full).filter(Boolean).join('، ') : ''),
+          numStyle: 'font-size:11.5px;font-weight:800;line-height:1;align-self:flex-start;padding:2px 3px;border-radius:2px;' + (grad ? 'background:#E2AE45;color:#3A2A08' : k ? 'background:' + k.c + ';color:' + k.ink : 'color:' + (weekend || out ? '#C5C7C4' : '#1E2A2C')),
+          style: 'position:relative;overflow:hidden;height:64px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:3px;background:' + (grad ? '#13976A' : inWin ? '#FBF4E3' : '#FFFFFF') + ';' + border + (out ? 'opacity:.3;' : '')
+        });
+      }
+    }
+    const swS = 'width:12px;height:12px;border-radius:2px;flex:none;background:';
+    const legend = ['open', 'due', 'reh', 'day'].map((t) => ({ name: CAT[t].n, sw: swS + CAT[t].c })).concat([{ name: 'فترة استلام الزي', sw: swS + '#FBF4E3;box-shadow:inset 0 0 0 1.5px #E2AE45' }]);
+    const bar = (k) => 'width:22px;height:6px;border-radius:3px;background:' + (k === cur ? '#115F66' : '#D3E5E6');
+    const target = new Date(this.props.ceremony ?? '2027-04-15T17:00').getTime();
+    let ms = Math.max(0, (isNaN(target) ? 0 : target) - this.state.now);
+    const p = (n) => String(n).padStart(2, '0');
+    const cd = { d: Math.floor(ms / DAY), h: p(Math.floor(ms / 3600000) % 24), m: p(Math.floor(ms / 60000) % 60), s: p(Math.floor(ms / 1000) % 60) };
+    return {
+      dateLabel: wdFull[sel.getDay()] + ' ' + sel.getDate() + ' ' + months[sel.getMonth()] + ' ' + sel.getFullYear(),
+      heads, cells, legend, cd, phaseName: PH[cur].n, bar1: bar(1), bar2: bar(2), bar3: bar(3),
+      prev: () => this.setState({ off: Math.max(0, off - 1) }),
+      next: () => this.setState({ off: Math.min(maxOff, off + 1) })
+    };
+  }
+}
+
+DC.mount(Component, {"phase": "قبل الحفل", "ceremony": "2027-04-15T17:00"});
+</script>
+</body>
+</html>
