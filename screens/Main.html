@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحطة 1 · حالة التخرج</title>
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-400.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-700.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-900.otf) format("opentype");font-weight:900;font-display:swap}
+h1,h2,h3,.kf,button,input[type=submit]{font-family:"KFUPM","IBM Plex Sans Arabic",sans-serif !important}
+
+body{margin:0;background:#FFFFFF}
+a{color:#115F66;text-decoration:none}a:hover{color:#0C474D}
+button{font-family:inherit;cursor:pointer}
+
+.pg>:not(.mx):not([style*="position:absolute"]){position:relative;z-index:1}
+.mx{position:absolute;pointer-events:none;z-index:0}
+</style>
+<link rel="stylesheet" href="../css/screen.css">
+<script src="../js/dc-lite.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<template id="view">
+<div class="pg" dir="rtl" style="position:relative;width:390px;min-height:844px;box-sizing:border-box;background:#FFFFFF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#115F66;display:flex;flex-direction:column">
+  
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:20px 20px 10px">
+    <a class="kf" href="Home.html" aria-label="رجوع للرئيسية" style="width:44px;height:44px;border-radius:14px;background:#F5EFE2;display:flex;align-items:center;justify-content:center;color:#115F66"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a>
+    <button aria-label="كل المحطات" style="width:44px;height:44px;border-radius:14px;border:0;background:#F5EFE2;display:flex;align-items:center;justify-content:center;color:#115F66"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></button>
+  </header>
+  <main style="padding:22px 20px 24px;display:flex;flex-direction:column;gap:12px;flex:1">
+    <div style="margin-bottom:4px">
+      <div style="display:flex;gap:8px;align-items:center">
+        <span style="font-size:12px;font-weight:600;color:#115F66;background:#F5EFE2;padding:4px 12px;border-radius:999px">قبل الحفل</span>
+      </div>
+      <div style="margin-top:6px;font-size:12px;color:#555E5F">تُغلق المرحلة: <b style="color:#115F66">1 أبريل 2027 · 11:59 م</b></div>
+      <h1 style="margin:10px 0 0;font-size:30px;line-height:1.3;font-weight:700">حالة التخرج</h1>
+      
+      
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;text-align:right">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div>
+          <div style="font-size:12px;color:#555E5F">التحقق من الإدراج</div>
+          <div class="kf" style="font-size:15px;font-weight:700">اسمك مدرج في قائمة الخريجين</div>
+        </div>
+        <div style="width:40px;height:40px;border-radius:50%;background:#115F66;color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E6E0D2;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px">
+        <div style="display:flex;gap:12px"><span style="color: rgb(85, 94, 95); width: 96px; flex: 0 0 auto">الاسم:</span><span style="font-weight: 600">[اسم الخريج]</span></div>
+        <div style="display:flex;gap:12px"><span style="color: rgb(85, 94, 95); width: 96px; flex: 0 0 auto">الكلية:</span><span style="font-weight: 600">[الكلية]</span></div>
+        <div style="display:flex;gap:12px"><span style="color: rgb(85, 94, 95); width: 96px; flex: 0 0 auto">درجتك العلمية:</span><span style="font-weight: 600">[بكالوريوس / ماجستير / دكتوراه]</span></div>
+      </div>
+    </div>
+
+    <div style="background:#F5EFE2;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kf" style="font-size:15px;font-weight:700">تأكيد الحضور</span><span style="font-size:12px;color:#555E5F">نموذج رسمي من الجامعة</span></div>
+      <a class="kf" href="https://example.com/confirm-attendance" target="_blank" rel="noopener" style="height:50px;border-radius:14px;background:#115F66;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700">افتح نموذج تأكيد الحضور <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"></path></svg></a>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#555E5F">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <span>آخر موعد لتأكيد الحضور: <b style="color:#115F66">1 أبريل 2027 · 11:59 م</b></span>
+      </div>
+    </div>
+
+    <div style="background:#F5EFE2;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kf" style="font-size:15px;font-weight:700">استبيان المقاس</span><span style="font-size:12px;color:#555E5F">مقاس الروب</span></div>
+      <button onClick="{{ toggleChart }}" aria-expanded="{{ chart }}" style="height:40px;border:0;background:transparent;color:#115F66;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"></path></svg>تفاصيل المقاسات<span style="font-size:12px;color:#555E5F">{{ chartHint }}</span></button>
+      <sc-if value="{{ chart }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#FFFFFF;border-radius:14px;overflow:hidden;font-size:13px">
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#115F66;color:#FFFFFF;font-weight:600;text-align:center;padding:8px 4px;font-size:12px"><span>المقاس</span><span>طولك</span><span>طول الروب</span><span>عرض الصدر</span></div>
+          <sc-for list="{{ chartRows }}" as="r" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding:9px 4px;border-top:1px solid #F5EFE2"><span style="font-weight:700">{{ r.size }}</span><span>{{ r.h }}</span><span>{{ r.len }}</span><span>{{ r.w }}</span></div>
+          </sc-for>
+          <div style="padding:8px 10px;font-size:11px;color:#555E5F;background:#F5EFE2">القياسات بالسنتيمتر وتقريبية. بين مقاسين؟ اختر الأكبر.</div>
+        </div>
+      </sc-if>
+      <a class="kf" href="https://example.com/size-survey" target="_blank" rel="noopener" style="height:50px;border-radius:14px;background:#FFFFFF;border:2px solid #115F66;box-sizing:border-box;color:#115F66;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700">افتح استبيان المقاس <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"></path></svg></a>
+    </div>
+
+    <div style="background:#F5EFE2;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div>
+        <div class="kf" style="font-size:15px;font-weight:700">استبيان الضيوف</div>
+        <div style="font-size:12px;color:#555E5F">كم ضيفًا ستُحضر؟ (حتى {{ max }})</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;background:#FFFFFF;border-radius:14px;padding:4px">
+        <button class="kf" onClick="{{ dec }}" aria-label="إنقاص" style="width:44px;height:44px;border-radius:10px;border:0;background:#F5EFE2;color:#115F66;font-size:22px;font-weight:700">−</button>
+        <span class="kf" style="min-width:28px;text-align:center;font-size:20px;font-weight:700">{{ guests }}</span>
+        <button class="kf" onClick="{{ inc }}" aria-label="زيادة" style="width:44px;height:44px;border-radius:10px;border:0;background:#115F66;color:#FFFFFF;font-size:22px;font-weight:700">+</button>
+      </div>
+    </div>
+
+    <div style="flex:1;min-height:12px"></div>
+    <a class="kf" href="Station02.html" style="height:56px;border-radius:12px;background:#115F66;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">حفظ والمتابعة <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+  </main>
+</div>
+</template>
+
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { guests: 0, chart: false }; }
+  renderVals() {
+    const s = this.state;
+    const max = this.props.maxGuests ?? 2;
+    return {
+      max, guests: s.guests,
+      chart: s.chart,
+      chartHint: s.chart ? '(إخفاء)' : '(عرض)',
+      toggleChart: () => this.setState({ chart: !s.chart }),
+      chartRows: [['S', '150–160', '120', '110'], ['M', '160–170', '128', '118'], ['L', '170–180', '135', '126'], ['XL', '180–190', '142', '134']].map((r) => ({ size: r[0], h: r[1], len: r[2], w: r[3] })),
+      dec: () => this.setState({ guests: Math.max(0, s.guests - 1) }),
+      inc: () => this.setState({ guests: Math.min(max, s.guests + 1) })
+    };
+  }
+}
+
+DC.mount(Component, {"maxGuests": 2});
+</script>
+</body>
+</html>

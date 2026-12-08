@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الترحيب · اختيار الدور</title>
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-400.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-700.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-900.otf) format("opentype");font-weight:900;font-display:swap}
+h1,h2,h3,.kf,button,input[type=submit]{font-family:"KFUPM","IBM Plex Sans Arabic",sans-serif !important}
+
+body{margin:0;background:#FFFFFF}
+a{color:#115F66;text-decoration:none}a:hover{color:#0C474D}
+button{font-family:inherit;cursor:pointer}
+
+.pg>:not(.mx):not([style*="position:absolute"]){position:relative;z-index:1}
+.mx{position:absolute;pointer-events:none;z-index:0}
+</style>
+<link rel="stylesheet" href="../css/screen.css">
+<script src="../js/dc-lite.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<template id="view">
+<div class="pg" dir="rtl" onPointerDown="{{ firstTap }}" style="position:relative;overflow:hidden;width:390px;min-height:844px;box-sizing:border-box;background:linear-gradient(to bottom,#0C3A3F 0%,#0C3A3F 76%,#06292C 100%);font-family:'IBM Plex Sans Arabic',sans-serif;color:#FFFFFF;display:flex;flex-direction:column;padding:28px 24px 32px">
+  <audio ref="{{ au }}" src="../assets/media/video-02.mp4" loop="" preload="auto"></audio>
+  <button onClick="{{ toggleMusic }}" aria-label="{{ musicLabel }}" aria-pressed="{{ playing }}" style="position:absolute;top:20px;left:20px;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(6,41,44,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"></path><path d="{{ waveIcon }}"></path></svg></button>
+  <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:640px;z-index:0;pointer-events:none;overflow:hidden"><img src="../assets/images/welcome-graduates.webp" alt="" style="position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;object-position:50% 30%;filter:blur(18px) brightness(.75);display:block"><img src="../assets/images/welcome-graduates.webp" alt="" style="position:absolute;top:0;left:0;width:100%;height:330px;object-fit:cover;object-position:50% 35%;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)"><div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,41,44,.35) 0%,rgba(6,41,44,0) 16%,rgba(12,58,63,.2) 40%,rgba(12,58,63,.8) 60%,#0C3A3F 80%,#0C3A3F 100%)"></div></div><div class="mx" aria-hidden="true" style="bottom: -17px; left: 0; right: 0; transform: scaleX(-1)"><svg class="mx-svg" width="390" height="90" viewBox="0 0 390 90" aria-hidden="true" style="display:block"><g fill="#46D6BE" opacity="0.55" transform="skewX(8)"><rect x="-21" y="0.0" width="1.7" height="90.0"></rect><rect x="-14" y="0.0" width="1.7" height="54.0"></rect><rect x="-14" y="72.0" width="1.7" height="18.0"></rect><rect x="-7" y="18.0" width="1.7" height="36.0"></rect><rect x="-7" y="72.0" width="1.7" height="18.0"></rect><rect x="0" y="18.0" width="1.7" height="36.0"></rect><rect x="0" y="72.0" width="1.7" height="18.0"></rect><rect x="7" y="18.0" width="1.7" height="36.0"></rect><rect x="7" y="72.0" width="1.7" height="18.0"></rect><rect x="14" y="36.0" width="1.7" height="18.0"></rect><rect x="14" y="72.0" width="1.7" height="18.0"></rect><rect x="21" y="0.0" width="1.7" height="18.0"></rect><rect x="21" y="36.0" width="1.7" height="54.0"></rect><rect x="28" y="0.0" width="1.7" height="18.0"></rect><rect x="28" y="36.0" width="1.7" height="54.0"></rect><rect x="35" y="0.0" width="1.7" height="18.0"></rect><rect x="35" y="36.0" width="1.7" height="54.0"></rect><rect x="42" y="0.0" width="1.7" height="18.0"></rect><rect x="42" y="36.0" width="1.7" height="54.0"></rect><rect x="49" y="18.0" width="1.7" height="72.0"></rect><rect x="56" y="18.0" width="1.7" height="18.0"></rect><rect x="56" y="72.0" width="1.7" height="18.0"></rect><rect x="63" y="18.0" width="1.7" height="18.0"></rect><rect x="63" y="72.0" width="1.7" height="18.0"></rect><rect x="70" y="18.0" width="1.7" height="18.0"></rect><rect x="70" y="72.0" width="1.7" height="18.0"></rect><rect x="77" y="0.0" width="1.7" height="36.0"></rect><rect x="77" y="72.0" width="1.7" height="18.0"></rect><rect x="84" y="0.0" width="1.7" height="36.0"></rect><rect x="84" y="72.0" width="1.7" height="18.0"></rect><rect x="91" y="0.0" width="1.7" height="36.0"></rect><rect x="91" y="72.0" width="1.7" height="18.0"></rect><rect x="98" y="0.0" width="1.7" height="36.0"></rect><rect x="98" y="72.0" width="1.7" height="18.0"></rect><rect x="105" y="0.0" width="3.4" height="36.0"></rect><rect x="105" y="72.0" width="3.4" height="18.0"></rect><rect x="112" y="0.0" width="3.4" height="18.0"></rect><rect x="112" y="72.0" width="3.4" height="18.0"></rect><rect x="119" y="0.0" width="3.4" height="18.0"></rect><rect x="119" y="72.0" width="3.4" height="18.0"></rect><rect x="126" y="0.0" width="3.4" height="18.0"></rect><rect x="126" y="72.0" width="3.4" height="18.0"></rect><rect x="133" y="54.0" width="3.4" height="36.0"></rect><rect x="140" y="54.0" width="3.4" height="36.0"></rect><rect x="147" y="54.0" width="3.4" height="36.0"></rect><rect x="154" y="54.0" width="3.4" height="36.0"></rect><rect x="161" y="36.0" width="3.4" height="54.0"></rect><rect x="168" y="36.0" width="3.4" height="54.0"></rect><rect x="175" y="36.0" width="3.4" height="54.0"></rect><rect x="182" y="36.0" width="3.4" height="54.0"></rect><rect x="189" y="36.0" width="3.4" height="54.0"></rect><rect x="196" y="36.0" width="3.4" height="54.0"></rect><rect x="203" y="0.0" width="1.7" height="90.0"></rect><rect x="210" y="0.0" width="1.7" height="90.0"></rect><rect x="217" y="0.0" width="1.7" height="90.0"></rect><rect x="224" y="0.0" width="1.7" height="18.0"></rect><rect x="224" y="36.0" width="1.7" height="54.0"></rect><rect x="231" y="0.0" width="1.7" height="18.0"></rect><rect x="231" y="36.0" width="1.7" height="54.0"></rect><rect x="238" y="0.0" width="1.7" height="18.0"></rect><rect x="238" y="36.0" width="1.7" height="54.0"></rect><rect x="245" y="0.0" width="1.7" height="18.0"></rect><rect x="245" y="36.0" width="1.7" height="54.0"></rect><rect x="252" y="0.0" width="1.7" height="18.0"></rect><rect x="252" y="36.0" width="1.7" height="54.0"></rect><rect x="259" y="0.0" width="1.7" height="18.0"></rect><rect x="259" y="36.0" width="1.7" height="54.0"></rect><rect x="266" y="0.0" width="1.7" height="18.0"></rect><rect x="266" y="36.0" width="1.7" height="54.0"></rect><rect x="273" y="0.0" width="1.7" height="18.0"></rect><rect x="273" y="36.0" width="1.7" height="54.0"></rect><rect x="280" y="0.0" width="1.7" height="90.0"></rect><rect x="287" y="0.0" width="1.7" height="90.0"></rect><rect x="294" y="0.0" width="1.7" height="90.0"></rect><rect x="301" y="0.0" width="1.7" height="90.0"></rect><rect x="308" y="0.0" width="1.7" height="90.0"></rect><rect x="315" y="0.0" width="1.7" height="90.0"></rect><rect x="322" y="0.0" width="1.7" height="90.0"></rect><rect x="329" y="0.0" width="1.7" height="90.0"></rect><rect x="336" y="0.0" width="1.7" height="90.0"></rect><rect x="343" y="0.0" width="1.7" height="90.0"></rect><rect x="350" y="0.0" width="1.7" height="90.0"></rect><rect x="357" y="0.0" width="1.7" height="90.0"></rect><rect x="364" y="0.0" width="1.7" height="36.0"></rect><rect x="364" y="54.0" width="1.7" height="36.0"></rect><rect x="371" y="0.0" width="1.7" height="36.0"></rect><rect x="371" y="54.0" width="1.7" height="36.0"></rect><rect x="378" y="0.0" width="1.7" height="36.0"></rect><rect x="378" y="54.0" width="1.7" height="36.0"></rect><rect x="385" y="0.0" width="1.7" height="36.0"></rect><rect x="385" y="54.0" width="1.7" height="36.0"></rect><rect x="392" y="0.0" width="1.7" height="36.0"></rect><rect x="392" y="54.0" width="1.7" height="36.0"></rect></g></svg></div>
+  <div style="flex:1;min-height:350px"></div>
+  <h1 style="margin:0 0 8px;font-size:40px;line-height:1.25;font-weight:700;color:#FFFFFF;text-shadow:0 2px 14px rgba(0,0,0,.45)">أهلاً وسهلاً !</h1>
+  <p style="margin:0;font-size:16px;line-height:1.7;color:#DDF8F2">دليلك خطوة بخطوة ليوم التخرج.</p>
+  <div class="kf" style="font-size:15px;font-weight:700;margin:28px 0 12px;color:#6EECD7">أنا:</div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+    <button onClick="{{ pickGrad }}" aria-pressed="{{ isGrad }}" style="{{ gradStyle }}">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"></path></svg>
+      <span class="kf" style="font-size:20px;font-weight:700">خريج</span>
+      <span style="font-size:12px;opacity:.8">أتخرج في هذا الحفل</span>
+    </button>
+    <button onClick="{{ pickVisitor }}" aria-pressed="{{ isVisitor }}" style="{{ visitorStyle }}">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.7.8 2.7 2.6 3 5.2"></path></svg>
+      <span class="kf" style="font-size:20px;font-weight:700">زائر</span>
+      <span style="font-size:12px;opacity:.8">أشارك الخريج فرحته</span>
+    </button>
+  </div>
+  <div style="margin-top:24px">
+    <sc-if value="{{ isGrad }}" hint-placeholder-val="{{ false }}">
+      <a class="kf" href="Verify.html" style="height:56px;border-radius:12px;background:#6EECD7;color:#0C3A3F;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">تابع <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{ isVisitor }}" hint-placeholder-val="{{ false }}">
+      <button style="width:100%;height:56px;border-radius:12px;border:0;background:#6EECD7;color:#0C3A3F;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">تابع <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+    </sc-if>
+    <sc-if value="{{ none }}" hint-placeholder-val="{{ true }}">
+      <button disabled="" style="width:100%;height:56px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:rgba(255,255,255,.6);font-size:16px;font-weight:600">تابع</button>
+    </sc-if>
+  </div>
+  <div style="flex:1;min-height:40px"></div>
+</div>
+</template>
+
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { role: null, playing: false }; this.muted = false; this.au = el => { this.audio = el; if (el) el.volume = 0.6; }; }
+  componentWillUnmount() { if (this.audio) this.audio.pause(); }
+  play() { const a = this.audio; if (!a) return; const p = a.play(); if (p && p.then) p.then(() => this.setState({ playing: true })).catch(() => {}); else this.setState({ playing: true }); }
+  renderVals() {
+    const r = this.state.role;
+    const base = 'height:150px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-family:inherit;';
+    const on = 'background:#6EECD7;color:#0C3A3F;border:2px solid #6EECD7;';
+    const off = 'background:rgba(255,255,255,.08);color:#FFFFFF;border:2px solid rgba(110,236,215,.4);';
+    return {
+      au: this.au, playing: this.state.playing,
+      musicLabel: this.state.playing ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى',
+      waveIcon: this.state.playing ? 'M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13' : 'M16 9l6 6M22 9l-6 6',
+      firstTap: () => { if (!this.state.playing && !this.muted) this.play(); },
+      toggleMusic: e => { e.stopPropagation(); if (this.state.playing) { this.muted = true; this.audio && this.audio.pause(); this.setState({ playing: false }); } else { this.muted = false; this.play(); } },
+      isGrad: r === 'grad', isVisitor: r === 'visitor', none: !r,
+      gradStyle: base + (r === 'grad' ? on : off),
+      visitorStyle: base + (r === 'visitor' ? on : off),
+      pickGrad: () => this.setState({ role: 'grad' }),
+      pickVisitor: () => this.setState({ role: 'visitor' })
+    };
+  }
+}
+
+DC.mount(Component, {});
+</script>
+</body>
+</html>

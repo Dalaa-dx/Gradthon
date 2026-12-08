@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الإعلانات</title>
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(../assets/fonts/IBMPlexSansArabic-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-400.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-700.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"KFUPM";src:url(../assets/fonts/KFUPM-900.otf) format("opentype");font-weight:900;font-display:swap}
+h1,h2,h3,.kf,button,input[type=submit]{font-family:"KFUPM","IBM Plex Sans Arabic",sans-serif !important}
+
+body{margin:0;background:#FFFFFF}
+a{color:#115F66;text-decoration:none}a:hover{color:#0C474D}
+button{font-family:inherit;cursor:pointer}
+
+.pg>:not(.mx):not([style*="position:absolute"]){position:relative;z-index:1}
+.mx{position:absolute;pointer-events:none;z-index:0}
+</style>
+<link rel="stylesheet" href="../css/screen.css">
+<script src="../js/dc-lite.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<template id="view">
+<div class="pg" dir="rtl" style="position:relative;overflow:hidden;width:390px;height:844px;box-sizing:border-box;background:#FFFFFF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#115F66;display:flex;flex-direction:column">
+  
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px 6px">
+    <a class="kf" href="Home.html" aria-label="رجوع للرئيسية" style="width:44px;height:44px;border-radius:14px;background:#F5EFE2;display:flex;align-items:center;justify-content:center;color:#115F66"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a>
+    <button onClick="{{ readAll }}" style="height:44px;padding:0 12px;border-radius:14px;border:0;background:#F5EFE2;color:#115F66;font-size:13px;font-weight:700">تعيين الكل كمقروء</button>
+  </header>
+  <main style="padding:6px 20px 0;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0">
+    <div style="display:flex;align-items:baseline;gap:8px">
+      <h1 style="margin:0;font-size:28px;line-height:1.3;font-weight:700">الإعلانات</h1>
+      <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ true }}">
+        <span style="font-size:12px;font-weight:700;color:#FFFFFF;background:#115F66;padding:2px 10px;border-radius:999px">{{ unread }} جديدة</span>
+      </sc-if>
+    </div>
+    <div role="tablist" style="display:flex;gap:6px">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+        <button role="tab" onClick="{{ c.pick }}" aria-selected="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button>
+      </sc-for>
+    </div>
+
+    <a href="Station05.html" style="display:flex;gap:12px;align-items:center;background:#115F66;color:#FFFFFF;border-radius:12px;padding:12px 14px">
+      <div style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3H7l3-3z"></path></svg></div>
+      <div style="flex:1;min-width:0"><div style="font-size:11px;opacity:.8">مثبّت</div><div style="font-size:14px;font-weight:700">البروفة الأربعاء 14 أبريل · 8:30 م</div><div style="font-size:12px;opacity:.85">احضر واحصل على دعوة إضافية مجانية.</div></div>
+    </a>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{ items }}" as="a" hint-placeholder-count="5">
+        <a href="{{ a.href }}" onClick="{{ a.read }}" style="display:flex;gap:12px;align-items:flex-start;background:#F5EFE2;border-radius:10px;padding:10px 12px;position:relative">
+          <div style="{{ a.iconBox }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ a.icon }}"></path></svg></div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#555E5F"><span style="font-weight:700">{{ a.tag }}</span><span>{{ a.date }}</span></div>
+            <div style="font-size:14px;font-weight:700;line-height:1.5">{{ a.title }}</div>
+            <div style="font-size:12px;color:#333B3C;line-height:1.6">{{ a.body }}</div>
+          </div>
+          <sc-if value="{{ a.unread }}" hint-placeholder-val="{{ false }}">
+            <span aria-label="غير مقروء" style="position:absolute;top:12px;left:12px;width:9px;height:9px;border-radius:50%;background:#115F66"></span>
+          </sc-if>
+        </a>
+      </sc-for>
+      <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;font-size:13px;color:#555E5F;padding:24px 0">لا توجد إعلانات في هذا القسم.</div>
+      </sc-if>
+    </div>
+    <div style="flex:1"></div>
+  </main>
+
+  <nav aria-label="التنقل" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #E6DCC6;background:#FFFFFF;padding:8px 8px 14px">
+    <a href="Album.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:12px;font-weight:600;color:#555E5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg>الألبوم</a>
+    <a href="Messages.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:12px;font-weight:600;color:#555E5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>رسالتي</a>
+    <a href="Announcements.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:12px;font-weight:700;color:#115F66"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"></path><path d="M15 9a3 3 0 010 6M18 6a7 7 0 010 12" fill="none"></path></svg>الإعلانات</a>
+    <a href="Procession.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:12px;font-weight:600;color:#555E5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"></path></svg>الخرائط</a>
+  </nav>
+</div>
+</template>
+
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'all', read: {} }; }
+  renderVals() {
+    const s = this.state;
+    const SHIRT = 'M10 5a2 2 0 114 0c0 1.2-2 1.6-2 3L3 16h18l-9-8';
+    const CLOCK = 'M12 3a9 9 0 110 18 9 9 0 010-18zM12 7v5l3 2';
+    const MAIL = 'M3 6h18v12H3zM3 7l9 6 9-6';
+    const CAL = 'M3 5h18v16H3zM8 3v4M16 3v4M3 10h18';
+    const WARN = 'M12 3l10 18H2zM12 10v4M12 17h.01';
+    const all = [
+      { id: 1, k: 'imp', tag: 'مهم', date: '4 أبريل', title: 'بدأ استلام الزي', body: 'استلم زيك من موقعك المخصص حتى 8 أبريل، 5:00 م.', icon: SHIRT, href: 'Station03.html' },
+      { id: 2, k: 'rem', tag: 'تذكير', date: '1 أبريل', title: 'آخر يوم لتأكيد الحضور', body: 'أكّد حضورك قبل 11:59 م الليلة.', icon: CLOCK, href: 'Main.html' },
+      { id: 3, k: 'gen', tag: 'محطة جديدة', date: '1 أبريل', title: 'فُتحت محطة الدعوات', body: 'لديك دعوتان، أرسلهما لضيوفك.', icon: MAIL, href: 'Station04_Vector.html' },
+      { id: 4, k: 'gen', tag: 'محطة جديدة', date: '28 مارس', title: 'موعد استلام زيك متاح', body: 'اطلع على يومك المخصص للاستلام.', icon: CAL, href: 'Station02.html' },
+      { id: 5, k: 'imp', tag: 'مهم', date: '21 مارس', title: 'قواعد دخول الحفل', body: 'يُمنع دخول الأطفال دون سن الثامنة، بمن فيهم الرضع.', icon: WARN, href: 'Station04_Vector.html' }
+    ];
+    const fl = s.f === 'all' ? all : all.filter((x) => x.k === s.f);
+    const isUnread = (x) => !s.read[x.id] && x.id <= 3;
+    const chip = 'height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;font-family:inherit;';
+    const unread = all.filter(isUnread).length;
+    return {
+      unread, hasUnread: unread > 0, none: fl.length === 0,
+      chips: [['all', 'الكل'], ['imp', 'مهم'], ['rem', 'تذكيرات'], ['gen', 'المحطات']].map((c) => ({
+        label: c[1], on: s.f === c[0],
+        style: chip + (s.f === c[0] ? 'background:#115F66;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#115F66;border:1.5px solid #D3E5E6'),
+        pick: () => this.setState({ f: c[0] })
+      })),
+      items: fl.map((x) => ({
+        tag: x.tag, date: x.date, title: x.title, body: x.body, icon: x.icon, href: x.href,
+        unread: isUnread(x),
+        iconBox: 'width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;' + (x.k === 'imp' ? 'background:#115F66;color:#FFFFFF' : 'background:#FFFFFF;color:#115F66'),
+        read: () => this.setState({ read: Object.assign({}, s.read, { [x.id]: true }) })
+      })),
+      readAll: () => this.setState({ read: { 1: true, 2: true, 3: true, 4: true, 5: true } })
+    };
+  }
+}
+
+DC.mount(Component, {});
+</script>
+</body>
+</html>
